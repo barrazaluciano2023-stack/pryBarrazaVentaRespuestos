@@ -11,7 +11,8 @@ using System.Windows.Forms;
 namespace pryBarrazaVentaRespuestos
 {
     public partial class frmRegistro : Form
-    {
+    { 
+        string[] repuestos = new string[100];
         int indice = 0;
         public frmRegistro()
         {
@@ -24,7 +25,16 @@ namespace pryBarrazaVentaRespuestos
 
         private void frmRegistro_Load(object sender, EventArgs e)
         {
+            lstMarca.Items.Add("(P) Peugeot");
+            lstMarca.Items.Add("(R) Renault");
+            lstMarca.Items.Add("(F) Fiat");
 
+            lstOrigen.Items.Add("(N) Nacional");
+            lstOrigen.Items.Add("(I) Importado");
+
+            cmbConsMarca.Items.Add("(P) Peugeot");
+            cmbConsMarca.Items.Add("(R) Renault");
+            cmbConsMarca.Items.Add("(F) Fiat");
         }
 
         private void grbConsultar_Enter(object sender, EventArgs e)
@@ -34,7 +44,7 @@ namespace pryBarrazaVentaRespuestos
 
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
-
+            repuestos[indice] = ;
 
         }
 
@@ -87,17 +97,17 @@ namespace pryBarrazaVentaRespuestos
         {
             if (txtDescripcion.Text != "")
             {
-                txtPrecio.Enabled = true;
+                mtbPrecio.Enabled = true;
             }
             else
             {
-                txtPrecio.Enabled = false;
+                mtbPrecio.Enabled = false;
             }
         }
 
         private void txtPrecio_ValueChanged(object sender, EventArgs e)
         {
-            if (txtPrecio.Text != "")
+            if (mtbPrecio.Text != "")
             {
                 btnRegistrar.Enabled = true;
             }
@@ -105,6 +115,31 @@ namespace pryBarrazaVentaRespuestos
             {
                 btnRegistrar.Enabled = false;
             }
+        }
+
+        private void cmbConsMarca_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbConsMarca.Text != "")
+            {
+                optconsImportado.Enabled = true;
+                optconsNacional.Enabled = true;
+            }
+        }
+
+
+
+
+        private void optconsImportado_Click(object sender, EventArgs e)
+        {
+            btnConsultar.Enabled = true;
+
+        }
+
+        private void optconsNacional_Click(object sender, EventArgs e)
+        {
+            
+                btnConsultar.Enabled = true;
+            
         }
     }
 

@@ -6,6 +6,11 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>pngtree-automotive-spareparts-vector-icon-illustration-design-illustration-wheel-vector-vector-png-image_38004568.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="pngtree-automotive-spareparts-vector-icon-illustration-design-illustration-wheel-vector-vector-png-image_38004568.ico" />
+  </ItemGroup>
 
 </Project>

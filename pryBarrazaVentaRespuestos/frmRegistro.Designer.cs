@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRegistro));
             lblMarca = new Label();
             lblOrigen = new Label();
             lblNumero = new Label();
@@ -37,7 +38,6 @@
             lstOrigen = new ComboBox();
             txtNumero = new MaskedTextBox();
             txtDescripcion = new TextBox();
-            txtPrecio = new NumericUpDown();
             grbRegistro = new GroupBox();
             btnRegistrar = new Button();
             grbConsultar = new GroupBox();
@@ -48,13 +48,13 @@
             lblConsOrigen = new Label();
             lblConsMarca = new Label();
             cmbConsMarca = new ComboBox();
-            tabControl1 = new TabControl();
+            tbcRegistro = new TabControl();
             tabPage1 = new TabPage();
             tabPage2 = new TabPage();
-            ((System.ComponentModel.ISupportInitialize)txtPrecio).BeginInit();
+            mtbPrecio = new MaskedTextBox();
             grbRegistro.SuspendLayout();
             grbConsultar.SuspendLayout();
-            tabControl1.SuspendLayout();
+            tbcRegistro.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
             SuspendLayout();
@@ -62,79 +62,76 @@
             // lblMarca
             // 
             lblMarca.AutoSize = true;
-            lblMarca.Location = new Point(58, 53);
+            lblMarca.Location = new Point(51, 40);
             lblMarca.Name = "lblMarca";
-            lblMarca.Size = new Size(54, 20);
+            lblMarca.Size = new Size(43, 15);
             lblMarca.TabIndex = 0;
             lblMarca.Text = "Marca ";
             // 
             // lblOrigen
             // 
             lblOrigen.AutoSize = true;
-            lblOrigen.Location = new Point(58, 98);
+            lblOrigen.Location = new Point(51, 74);
             lblOrigen.Name = "lblOrigen";
-            lblOrigen.Size = new Size(58, 20);
+            lblOrigen.Size = new Size(46, 15);
             lblOrigen.TabIndex = 1;
             lblOrigen.Text = "Origen ";
             // 
             // lblNumero
             // 
             lblNumero.AutoSize = true;
-            lblNumero.Location = new Point(58, 154);
+            lblNumero.Location = new Point(51, 116);
             lblNumero.Name = "lblNumero";
-            lblNumero.Size = new Size(67, 20);
+            lblNumero.Size = new Size(54, 15);
             lblNumero.TabIndex = 2;
             lblNumero.Text = "Numero ";
             // 
             // lblDescripción
             // 
             lblDescripción.AutoSize = true;
-            lblDescripción.Location = new Point(58, 208);
+            lblDescripción.Location = new Point(51, 156);
             lblDescripción.Name = "lblDescripción";
-            lblDescripción.Size = new Size(91, 20);
+            lblDescripción.Size = new Size(72, 15);
             lblDescripción.TabIndex = 3;
             lblDescripción.Text = "Descripción ";
             // 
             // lblPrecio
             // 
             lblPrecio.AutoSize = true;
-            lblPrecio.Location = new Point(58, 257);
+            lblPrecio.Location = new Point(51, 193);
             lblPrecio.Name = "lblPrecio";
-            lblPrecio.Size = new Size(50, 20);
+            lblPrecio.Size = new Size(40, 15);
             lblPrecio.TabIndex = 4;
             lblPrecio.Text = "Precio";
             // 
             // lstMarca
             // 
+            lstMarca.DropDownStyle = ComboBoxStyle.DropDownList;
             lstMarca.FormattingEnabled = true;
-            lstMarca.Items.AddRange(new object[] { "(P) Peugeot", "(F) Fiat", "(R) Renault." });
-            lstMarca.Location = new Point(239, 42);
-            lstMarca.Margin = new Padding(3, 4, 3, 4);
+            lstMarca.Location = new Point(209, 32);
             lstMarca.Name = "lstMarca";
-            lstMarca.Size = new Size(193, 28);
+            lstMarca.Size = new Size(169, 23);
             lstMarca.TabIndex = 6;
             lstMarca.SelectedIndexChanged += lstMarca_SelectedIndexChanged;
             // 
             // lstOrigen
             // 
+            lstOrigen.DropDownStyle = ComboBoxStyle.DropDownList;
             lstOrigen.Enabled = false;
             lstOrigen.FormattingEnabled = true;
-            lstOrigen.Items.AddRange(new object[] { "(N) Nacional ", "(I) Importado." });
-            lstOrigen.Location = new Point(239, 94);
-            lstOrigen.Margin = new Padding(3, 4, 3, 4);
+            lstOrigen.Location = new Point(209, 70);
             lstOrigen.Name = "lstOrigen";
-            lstOrigen.Size = new Size(193, 28);
+            lstOrigen.Size = new Size(169, 23);
             lstOrigen.TabIndex = 7;
             lstOrigen.SelectedIndexChanged += lstOrigen_SelectedIndexChanged;
             // 
             // txtNumero
             // 
             txtNumero.Enabled = false;
-            txtNumero.Location = new Point(239, 150);
-            txtNumero.Margin = new Padding(3, 4, 3, 4);
+            txtNumero.Location = new Point(209, 112);
             txtNumero.Mask = "000000";
             txtNumero.Name = "txtNumero";
-            txtNumero.Size = new Size(193, 27);
+            txtNumero.Size = new Size(169, 23);
             txtNumero.TabIndex = 8;
             txtNumero.ValidatingType = typeof(int);
             txtNumero.TextChanged += txtNumero_TextChanged;
@@ -142,31 +139,18 @@
             // txtDescripcion
             // 
             txtDescripcion.Enabled = false;
-            txtDescripcion.Location = new Point(239, 204);
-            txtDescripcion.Margin = new Padding(3, 4, 3, 4);
+            txtDescripcion.Location = new Point(209, 153);
             txtDescripcion.MaxLength = 50;
             txtDescripcion.Name = "txtDescripcion";
-            txtDescripcion.Size = new Size(193, 27);
+            txtDescripcion.Size = new Size(169, 23);
             txtDescripcion.TabIndex = 9;
             txtDescripcion.TextChanged += txtDescripcion_TextChanged;
             // 
-            // txtPrecio
-            // 
-            txtPrecio.Enabled = false;
-            txtPrecio.Location = new Point(239, 254);
-            txtPrecio.Margin = new Padding(3, 4, 3, 4);
-            txtPrecio.Name = "txtPrecio";
-            txtPrecio.Size = new Size(193, 27);
-            txtPrecio.TabIndex = 10;
-            txtPrecio.ValueChanged += txtPrecio_ValueChanged;
-            txtPrecio.EnabledChanged += txtPrecio_EnabledChanged;
-            txtPrecio.TabIndexChanged += txtPrecio_TabIndexChanged;
-            // 
             // grbRegistro
             // 
+            grbRegistro.Controls.Add(mtbPrecio);
             grbRegistro.Controls.Add(btnRegistrar);
             grbRegistro.Controls.Add(lblMarca);
-            grbRegistro.Controls.Add(txtPrecio);
             grbRegistro.Controls.Add(lblOrigen);
             grbRegistro.Controls.Add(txtDescripcion);
             grbRegistro.Controls.Add(lblNumero);
@@ -175,11 +159,9 @@
             grbRegistro.Controls.Add(lstOrigen);
             grbRegistro.Controls.Add(lblPrecio);
             grbRegistro.Controls.Add(lstMarca);
-            grbRegistro.Location = new Point(27, 12);
-            grbRegistro.Margin = new Padding(3, 4, 3, 4);
+            grbRegistro.Location = new Point(24, 9);
             grbRegistro.Name = "grbRegistro";
-            grbRegistro.Padding = new Padding(3, 4, 3, 4);
-            grbRegistro.Size = new Size(526, 467);
+            grbRegistro.Size = new Size(460, 350);
             grbRegistro.TabIndex = 11;
             grbRegistro.TabStop = false;
             grbRegistro.Text = "Registro del Respuesto";
@@ -188,10 +170,9 @@
             // btnRegistrar
             // 
             btnRegistrar.Enabled = false;
-            btnRegistrar.Location = new Point(327, 336);
-            btnRegistrar.Margin = new Padding(3, 4, 3, 4);
+            btnRegistrar.Location = new Point(286, 252);
             btnRegistrar.Name = "btnRegistrar";
-            btnRegistrar.Size = new Size(96, 31);
+            btnRegistrar.Size = new Size(84, 23);
             btnRegistrar.TabIndex = 11;
             btnRegistrar.Text = "Registrar";
             btnRegistrar.UseVisualStyleBackColor = true;
@@ -206,11 +187,9 @@
             grbConsultar.Controls.Add(lblConsOrigen);
             grbConsultar.Controls.Add(lblConsMarca);
             grbConsultar.Controls.Add(cmbConsMarca);
-            grbConsultar.Location = new Point(26, 30);
-            grbConsultar.Margin = new Padding(3, 4, 3, 4);
+            grbConsultar.Location = new Point(23, 22);
             grbConsultar.Name = "grbConsultar";
-            grbConsultar.Padding = new Padding(3, 4, 3, 4);
-            grbConsultar.Size = new Size(526, 257);
+            grbConsultar.Size = new Size(460, 193);
             grbConsultar.TabIndex = 12;
             grbConsultar.TabStop = false;
             grbConsultar.Text = "Consultar";
@@ -219,18 +198,18 @@
             // lsbRespuestos
             // 
             lsbRespuestos.FormattingEnabled = true;
-            lsbRespuestos.Location = new Point(55, 141);
-            lsbRespuestos.Margin = new Padding(3, 4, 3, 4);
+            lsbRespuestos.ItemHeight = 15;
+            lsbRespuestos.Location = new Point(48, 106);
             lsbRespuestos.Name = "lsbRespuestos";
-            lsbRespuestos.Size = new Size(409, 84);
+            lsbRespuestos.Size = new Size(358, 64);
             lsbRespuestos.TabIndex = 6;
             // 
             // btnConsultar
             // 
-            btnConsultar.Location = new Point(371, 103);
-            btnConsultar.Margin = new Padding(3, 4, 3, 4);
+            btnConsultar.Enabled = false;
+            btnConsultar.Location = new Point(325, 77);
             btnConsultar.Name = "btnConsultar";
-            btnConsultar.Size = new Size(86, 31);
+            btnConsultar.Size = new Size(75, 23);
             btnConsultar.TabIndex = 5;
             btnConsultar.Text = "Consultar";
             btnConsultar.UseVisualStyleBackColor = true;
@@ -239,73 +218,77 @@
             // optconsImportado
             // 
             optconsImportado.AutoSize = true;
-            optconsImportado.Location = new Point(371, 69);
-            optconsImportado.Margin = new Padding(3, 4, 3, 4);
+            optconsImportado.Enabled = false;
+            optconsImportado.Location = new Point(325, 52);
             optconsImportado.Name = "optconsImportado";
-            optconsImportado.Size = new Size(101, 24);
+            optconsImportado.Size = new Size(81, 19);
             optconsImportado.TabIndex = 4;
             optconsImportado.TabStop = true;
             optconsImportado.Text = "Importado";
             optconsImportado.UseVisualStyleBackColor = true;
+            optconsImportado.Click += optconsImportado_Click;
             // 
             // optconsNacional
             // 
             optconsNacional.AutoSize = true;
-            optconsNacional.Location = new Point(242, 69);
-            optconsNacional.Margin = new Padding(3, 4, 3, 4);
+            optconsNacional.Enabled = false;
+            optconsNacional.Location = new Point(212, 52);
             optconsNacional.Name = "optconsNacional";
-            optconsNacional.Size = new Size(89, 24);
+            optconsNacional.Size = new Size(72, 19);
             optconsNacional.TabIndex = 3;
             optconsNacional.TabStop = true;
             optconsNacional.Text = "Nacional";
             optconsNacional.UseVisualStyleBackColor = true;
+            optconsNacional.Click += optconsNacional_Click;
             // 
             // lblConsOrigen
             // 
             lblConsOrigen.AutoSize = true;
-            lblConsOrigen.Location = new Point(64, 75);
+            lblConsOrigen.Location = new Point(56, 56);
             lblConsOrigen.Name = "lblConsOrigen";
-            lblConsOrigen.Size = new Size(54, 20);
+            lblConsOrigen.Size = new Size(43, 15);
             lblConsOrigen.TabIndex = 2;
             lblConsOrigen.Text = "Origen";
             // 
             // lblConsMarca
             // 
             lblConsMarca.AutoSize = true;
-            lblConsMarca.Location = new Point(64, 25);
+            lblConsMarca.Location = new Point(56, 19);
             lblConsMarca.Name = "lblConsMarca";
-            lblConsMarca.Size = new Size(50, 20);
+            lblConsMarca.Size = new Size(40, 15);
             lblConsMarca.TabIndex = 1;
             lblConsMarca.Text = "Marca";
             // 
             // cmbConsMarca
             // 
+            cmbConsMarca.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbConsMarca.FormattingEnabled = true;
-            cmbConsMarca.Items.AddRange(new object[] { "P", "F", "R" });
-            cmbConsMarca.Location = new Point(245, 21);
-            cmbConsMarca.Margin = new Padding(3, 4, 3, 4);
+            cmbConsMarca.Location = new Point(214, 16);
             cmbConsMarca.Name = "cmbConsMarca";
-            cmbConsMarca.Size = new Size(193, 28);
+            cmbConsMarca.Size = new Size(169, 23);
             cmbConsMarca.TabIndex = 0;
+            cmbConsMarca.SelectedIndexChanged += cmbConsMarca_SelectedIndexChanged;
             // 
-            // tabControl1
+            // tbcRegistro
             // 
-            tabControl1.CausesValidation = false;
-            tabControl1.Controls.Add(tabPage1);
-            tabControl1.Controls.Add(tabPage2);
-            tabControl1.Location = new Point(12, 12);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(627, 548);
-            tabControl1.TabIndex = 7;
+            tbcRegistro.CausesValidation = false;
+            tbcRegistro.Controls.Add(tabPage1);
+            tbcRegistro.Controls.Add(tabPage2);
+            tbcRegistro.Location = new Point(10, 9);
+            tbcRegistro.Margin = new Padding(3, 2, 3, 2);
+            tbcRegistro.Name = "tbcRegistro";
+            tbcRegistro.SelectedIndex = 0;
+            tbcRegistro.Size = new Size(549, 411);
+            tbcRegistro.TabIndex = 7;
             // 
             // tabPage1
             // 
             tabPage1.Controls.Add(grbRegistro);
-            tabPage1.Location = new Point(4, 29);
+            tabPage1.Location = new Point(4, 24);
+            tabPage1.Margin = new Padding(3, 2, 3, 2);
             tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(619, 515);
+            tabPage1.Padding = new Padding(3, 2, 3, 2);
+            tabPage1.Size = new Size(541, 383);
             tabPage1.TabIndex = 0;
             tabPage1.Text = "Registrar";
             tabPage1.UseVisualStyleBackColor = true;
@@ -313,30 +296,38 @@
             // tabPage2
             // 
             tabPage2.Controls.Add(grbConsultar);
-            tabPage2.Location = new Point(4, 29);
+            tabPage2.Location = new Point(4, 24);
+            tabPage2.Margin = new Padding(3, 2, 3, 2);
             tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(619, 515);
+            tabPage2.Padding = new Padding(3, 2, 3, 2);
+            tabPage2.Size = new Size(541, 383);
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Consultar";
             tabPage2.UseVisualStyleBackColor = true;
             // 
+            // mtbPrecio
+            // 
+            mtbPrecio.Location = new Point(209, 193);
+            mtbPrecio.Mask = "$000000";
+            mtbPrecio.Name = "mtbPrecio";
+            mtbPrecio.Size = new Size(169, 23);
+            mtbPrecio.TabIndex = 12;
+            // 
             // frmRegistro
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(651, 600);
-            Controls.Add(tabControl1);
-            Margin = new Padding(3, 4, 3, 4);
+            ClientSize = new Size(570, 450);
+            Controls.Add(tbcRegistro);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmRegistro";
             Text = "Registro de Respuestos";
             Load += frmRegistro_Load;
-            ((System.ComponentModel.ISupportInitialize)txtPrecio).EndInit();
             grbRegistro.ResumeLayout(false);
             grbRegistro.PerformLayout();
             grbConsultar.ResumeLayout(false);
             grbConsultar.PerformLayout();
-            tabControl1.ResumeLayout(false);
+            tbcRegistro.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
             ResumeLayout(false);
@@ -353,7 +344,6 @@
         private ComboBox lstOrigen;
         private MaskedTextBox txtNumero;
         private TextBox txtDescripcion;
-        private NumericUpDown txtPrecio;
         private GroupBox grbRegistro;
         private GroupBox grbConsultar;
         private Button btnRegistrar;
@@ -366,6 +356,7 @@
         private ListBox lsbRespuestos;
         private TabPage tabPage1;
         private TabPage tabPage2;
-        internal TabControl tabControl1;
+        internal TabControl tbcRegistro;
+        private MaskedTextBox mtbPrecio;
     }
 }
