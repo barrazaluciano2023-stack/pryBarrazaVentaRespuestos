@@ -11,9 +11,10 @@ using System.Windows.Forms;
 namespace pryBarrazaVentaRespuestos
 {
     public partial class frmRegistro : Form
-    { 
+    {
         string[] repuestos = new string[100];
         int indice = 0;
+        int indiceconsultar = 0;
         public frmRegistro()
         {
             InitializeComponent();
@@ -44,13 +45,27 @@ namespace pryBarrazaVentaRespuestos
 
         private void btnRegistrar_Click(object sender, EventArgs e)
         {
-            repuestos[indice] = ;
-
+            repuestos[indice] = "marca: " + lstMarca.Text + "  origen: " + lstOrigen.Text + "  numero " + txtNumero.Text + "  Descripciòn: " + txtDescripcion.Text + "  precio: " + mtbPrecio.Text;
+            indice ++;
+            limpiar();
         }
 
         private void btnConsultar_Click(object sender, EventArgs e)
         {
-
+            for (int i = 0; i < repuestos.Length; i++)
+            {
+                if (cmbConsMarca.Text == "(P) Peugeot" && optconsImportado.Checked == true)
+                {
+                    if{
+                        foreach (string s in info)
+                    }
+                        //lsbRespuestos.Items.Add(repuestos[i]);
+                }
+                if (cmbConsMarca.Text == "(P) Peugeot" && optconsNacional.Checked == true)
+                {
+                        lsbRespuestos.Items.Add(repuestos[i]);
+                }
+            }
         }
 
         private void grbRegistro_Enter(object sender, EventArgs e)
@@ -105,7 +120,11 @@ namespace pryBarrazaVentaRespuestos
             }
         }
 
-        private void txtPrecio_ValueChanged(object sender, EventArgs e)
+        //private void txtPrecio_ValueChanged(object sender, EventArgs e)
+        //{
+            
+        //}
+        private void mtbPrecio_TextChanged(object sender, EventArgs e)
         {
             if (mtbPrecio.Text != "")
             {
@@ -116,7 +135,6 @@ namespace pryBarrazaVentaRespuestos
                 btnRegistrar.Enabled = false;
             }
         }
-
         private void cmbConsMarca_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (cmbConsMarca.Text != "")
@@ -137,10 +155,25 @@ namespace pryBarrazaVentaRespuestos
 
         private void optconsNacional_Click(object sender, EventArgs e)
         {
-            
-                btnConsultar.Enabled = true;
-            
+
+            btnConsultar.Enabled = true;
+
         }
+        private void limpiar()
+        {
+            lstMarca.SelectedIndex = -1;
+            lstOrigen.SelectedIndex = -1;
+            txtNumero.Text = "";
+            txtDescripcion.Text = "";
+            mtbPrecio.Text = "";
+            lstOrigen.Enabled = false;
+            txtNumero.Enabled = false;
+            txtDescripcion.Enabled = false;
+            mtbPrecio.Enabled = false;
+            btnRegistrar.Enabled = false;
+        }
+
+        
     }
 
 

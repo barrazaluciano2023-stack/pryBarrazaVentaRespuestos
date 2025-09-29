@@ -39,6 +39,7 @@
             txtNumero = new MaskedTextBox();
             txtDescripcion = new TextBox();
             grbRegistro = new GroupBox();
+            mtbPrecio = new MaskedTextBox();
             btnRegistrar = new Button();
             grbConsultar = new GroupBox();
             lsbRespuestos = new ListBox();
@@ -51,7 +52,6 @@
             tbcRegistro = new TabControl();
             tabPage1 = new TabPage();
             tabPage2 = new TabPage();
-            mtbPrecio = new MaskedTextBox();
             grbRegistro.SuspendLayout();
             grbConsultar.SuspendLayout();
             tbcRegistro.SuspendLayout();
@@ -166,6 +166,16 @@
             grbRegistro.TabStop = false;
             grbRegistro.Text = "Registro del Respuesto";
             grbRegistro.Enter += grbRegistro_Enter;
+            // 
+            // mtbPrecio
+            // 
+            mtbPrecio.Enabled = false;
+            mtbPrecio.Location = new Point(209, 193);
+            mtbPrecio.Mask = "$000000";
+            mtbPrecio.Name = "mtbPrecio";
+            mtbPrecio.Size = new Size(169, 23);
+            mtbPrecio.TabIndex = 12;
+            mtbPrecio.TextChanged += mtbPrecio_TextChanged;
             // 
             // btnRegistrar
             // 
@@ -304,14 +314,6 @@
             tabPage2.TabIndex = 1;
             tabPage2.Text = "Consultar";
             tabPage2.UseVisualStyleBackColor = true;
-            // 
-            // mtbPrecio
-            // 
-            mtbPrecio.Location = new Point(209, 193);
-            mtbPrecio.Mask = "$000000";
-            mtbPrecio.Name = "mtbPrecio";
-            mtbPrecio.Size = new Size(169, 23);
-            mtbPrecio.TabIndex = 12;
             // 
             // frmRegistro
             // 
