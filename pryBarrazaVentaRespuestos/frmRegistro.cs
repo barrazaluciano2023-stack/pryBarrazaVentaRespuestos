@@ -53,7 +53,7 @@ namespace pryBarrazaVentaRespuestos
         private void btnConsultar_Click(object sender, EventArgs e)
         {
             string marcaSeleccionada = cmbConsMarca.Text;
-            string origenSeleccionado = optconsImportado.Checked ? "(I) Importado" : "(N) Nacional";
+            string origenSeleccionado = optconsImportado.Checked ? "(I) Importado" : "(N) Nacional"; // guardo la palabra que voy a buscar
             for (int i = 0; i < repuestos.Length; i++)
             {
                 if (!string.IsNullOrEmpty(repuestos[i]))
