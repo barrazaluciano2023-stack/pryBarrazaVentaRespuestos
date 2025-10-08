@@ -52,19 +52,22 @@ namespace pryBarrazaVentaRespuestos
 
         private void btnConsultar_Click(object sender, EventArgs e)
         {
+            string marcaSeleccionada = cmbConsMarca.Text;
+            string origenSeleccionado = optconsImportado.Checked ? "(I) Importado" : "(N) Nacional";
             for (int i = 0; i < repuestos.Length; i++)
             {
-                if (cmbConsMarca.Text == "(P) Peugeot" && optconsImportado.Checked == true)
+                if (!string.IsNullOrEmpty(repuestos[i]))
                 {
-                    if{
-                        foreach (string s in info)
-                    }
-                        //lsbRespuestos.Items.Add(repuestos[i]);
-                }
-                if (cmbConsMarca.Text == "(P) Peugeot" && optconsNacional.Checked == true)
-                {
+                    if (repuestos[i].Contains(marcaSeleccionada) && repuestos[i].Contains(origenSeleccionado))// me busca la palabra en tdo un string
+                    {
                         lsbRespuestos.Items.Add(repuestos[i]);
+                    }
                 }
+            }
+
+            if (lsbRespuestos.Items.Count == 0) // aca evit que el coun busque en lugares vacios asi no da error.
+            {
+                MessageBox.Show("No se encontraron repuestos con esos criterios.");
             }
         }
 
